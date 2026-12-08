@@ -66,17 +66,18 @@ public class OrderSummary {
     int premiumCount = getPremiumCount(itemPrices);
 
     // TODO: replace the magic numbers below with named constants.
-    double discount = 0.0;
-    if (subtotal > DISCOUNT_THRESHOLD) {
-      discount = subtotal * DISCOUNT;
-    }
-    double taxable = subtotal - discount;
-    double tax = taxable * TAX;
-    double total = taxable + tax;
+    double discount = getDiscount(subtotal);
 
     // TODO (Extract Method, 13.2): everything from here down is one job —
     //      formatting the report. Pull it out into its own well-named method
     //      (and the per-item line into a second one).
+    return getReport(customer, itemNames, itemPrices, subtotal, discount, premiumCount);
+  }
+
+  private static String getReport(String customer, String[] itemNames, double[] itemPrices, double subtotal, double discount, int premiumCount) {
+    double taxable = subtotal - discount;
+    double tax = taxable * TAX;
+    double total = taxable + tax;
     StringBuilder report = new StringBuilder();
     report.append("Order summary for ").append(customer).append("\n");
     report.append("----------------------\n");
@@ -90,6 +91,14 @@ public class OrderSummary {
     report.append(String.format(Locale.US, "Tax: $%.2f\n", tax));
     report.append(String.format(Locale.US, "Total: $%.2f", total));
     return report.toString();
+  }
+
+  private static double getDiscount(double subtotal) {
+    double discount = 0.0;
+    if (subtotal > DISCOUNT_THRESHOLD) {
+      discount = subtotal * DISCOUNT;
+    }
+    return discount;
   }
 
   private static int getPremiumCount(double[] itemPrices) {
