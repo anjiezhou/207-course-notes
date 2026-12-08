@@ -19,7 +19,7 @@ public class Validators {
    */
   public static boolean isEmail(String input) {
     // TODO: return input.matches("...") with an appropriate pattern.
-    return false;
+    return input.matches("[a-zA-Z\\d._%+-]+@[a-zA-Z\\d.-]+\\.[a-zA-Z]{2,}");
   }
 
   /**
@@ -31,7 +31,7 @@ public class Validators {
    */
   public static boolean isPhoneNumber(String input) {
     // TODO
-    return false;
+    return input.matches("\\d{3}-\\d{3}-\\d{4}");
   }
 
   /**
@@ -44,6 +44,6 @@ public class Validators {
    */
   public static boolean isJavaVariableName(String input) {
     // TODO
-    return false;
+    return input.matches("[a-zA-Z_$][a-zA-Z\\d_$]*");
   }
 }
